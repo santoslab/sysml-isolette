@@ -97,7 +97,7 @@ package Devices {
 	//-------------------------------------------------------------------------
 	part def Heat_Source_System :> System {
 		
-		in port heat_control : DataPort { in :>> type : Isolette_Data_Model::On_Off; }
+		in port heat_control : DataPort { in :>> type : Isolette_Data_Model::Data_On_Off; }
 		out port heat_out : DataPort { out :>> type : Isolette_Environment::Heat; }
 		
 		part cpi : Heat_Source_Process;
@@ -110,7 +110,7 @@ package Devices {
 	
 	part def Heat_Source_Process :> Process {
 		
-		in port heat_control : DataPort { in :>> type : Isolette_Data_Model::On_Off; }
+		in port heat_control : DataPort { in :>> type : Isolette_Data_Model::Data_On_Off; }
 		out port heat_out : DataPort { out :>> type : Isolette_Environment::Heat; }
 		
 		part heat_controller : Heat_Source;
@@ -123,7 +123,7 @@ package Devices {
 	
 	part def Heat_Source :>  Thread {
 		
-		in port heat_control : DataPort { in :>> type : Isolette_Data_Model::On_Off; }
+		in port heat_control : DataPort { in :>> type : Isolette_Data_Model::Data_On_Off; }
 		out port heat_out : DataPort { out :>> type : Isolette_Environment::Heat; }
 		
 		attribute :>> Dispatch_Protocol = Supported_Dispatch_Protocols::Periodic;

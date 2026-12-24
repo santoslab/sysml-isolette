@@ -26,11 +26,11 @@ package Regulate {
 		     
 		// ===== OUTPUTs (controlled variables)  ...based in part on Figure A.2 and Table A.6
 		// status of regulate temperature function as reported to operator interface
-		out port regulator_status : DataPort { out :>> type : Isolette_Data_Model::Status; }
+		out port regulator_status : DataPort { out :>> type : Isolette_Data_Model::Data_Status; }
 		// value of current temperature to display on operator interface
 		out port displayed_temp : DataPort { out :>> type : Isolette_Data_Model::Temp; }
 		// actuation command to heater
-		out port heat_control : DataPort { out :>> type : Isolette_Data_Model::On_Off; }
+		out port heat_control : DataPort { out :>> type : Isolette_Data_Model::Data_On_Off; }
 		
 		//thread to manage the interactions between with operator interface and the rest of the regulator process
 		part manage_regulator_interface : Manage_Regulator_Interface;
@@ -111,7 +111,7 @@ package Regulate {
   	    // current temperature from temp sensor
 	    in port current_tempWstatus : DataPort { in :>> type : Isolette_Data_Model::TempWstatus; }
 	    // current mode of regulator subsystem
-	    in port regulator_mode : DataPort { in :>> type : Isolette_Data_Model::Regulator_Mode; }
+	    in port regulator_mode : DataPort { in :>> type : Isolette_Data_Model::Data_Regulator_Mode; }
 	  
 	    // ==== OUTPUTS ====	(see Figure A.3)
 	    // validated ("valid" status confirmed) desired temperature range from operator interface
@@ -120,14 +120,14 @@ package Regulate {
 	    // current temperature to display on operator interface
 	    out port displayed_temp : DataPort { out :>> type : Isolette_Data_Model::Temp; }
 	    // overall status of regulator subsystem sent to operator interface
-	    out port regulator_status : DataPort { out :>> type : Isolette_Data_Model::Status; }
+	    out port regulator_status : DataPort { out :>> type : Isolette_Data_Model::Data_Status; }
 	    // flag indicating improper inputs; sent to determine overall subsystem mode 
 	    out port interface_failure : DataPort { out :>> type : Isolette_Data_Model::Failure_Flag; }
 
 		language "GUMBO" /*{
 			// specification helper function
 			functions
-				def ROUND(num:Base_Types::Float_32):Base_Types::Float_32 := num;
+				def ROUND(num:HAMR_Base_Types::Float_32):HAMR_Base_Types::Float_32 := num;
 			
 			//  ====== I n i t i a l i z e    E n t r y    P o i n t    Behavior Constraints ======
 			initialize
@@ -232,7 +232,7 @@ package Regulate {
   
   		// ==== OUTPUTS ========		
   		// mode of regulator (Init, Normal, Failed)
-  		out port regulator_mode : DataPort { out :>> type : Isolette_Data_Model::Regulator_Mode; }
+  		out port regulator_mode : DataPort { out :>> type : Isolette_Data_Model::Data_Regulator_Mode; }
 
 		language "GUMBO" /*{
 			// indicate that the component maintains an internal state (variables) that influence it's behavior
@@ -340,11 +340,11 @@ package Regulate {
  		in port lower_desired_temp : DataPort { in :>> type : Isolette_Data_Model::Temp; }
 		in port upper_desired_temp : DataPort { in :>> type : Isolette_Data_Model::Temp; }
 		// subsystem mode 
- 		in port regulator_mode : DataPort { in :>> type : Isolette_Data_Model::Regulator_Mode; }
+ 		in port regulator_mode : DataPort { in :>> type : Isolette_Data_Model::Data_Regulator_Mode; }
     
 		// ======== OUTPUTS =======
 		// command to turn heater on/off (actuation command)
-  		out port heat_control : DataPort { out :>> type : Isolette_Data_Model::On_Off; }
+  		out port heat_control : DataPort { out :>> type : Isolette_Data_Model::Data_On_Off; }
   		
 		language "GUMBO" /*{
 			// indicate that the component maintains an internal state (variables) that influence its behavior

@@ -18,9 +18,9 @@ package Monitor {
 	    
 	    // ===== OUTPUTs (controlled variables)  ...based in part on Figure A.2 and Table A.6
 	    // control signal (on/off) to alarm component 
-	    out port alarm_control : DataPort { out :>> type : Isolette_Data_Model::On_Off; }
+	    out port alarm_control : DataPort { out :>> type : Isolette_Data_Model::Data_On_Off; }
 	    // enumerated type describing status/mode of monitor (Init, On/operating, or Failed)
-	    out port monitor_status : DataPort { out :>> type : Isolette_Data_Model::Status; }
+	    out port monitor_status : DataPort { out :>> type : Isolette_Data_Model::Data_Status; }
 	    
 	    //thread for manage alarm implementation
 	    part manage_alarm : Manage_Alarm;
@@ -98,14 +98,14 @@ package Monitor {
 		// current temperature from temp sensor
 		in port current_tempWstatus : DataPort { in :>> type : Isolette_Data_Model::TempWstatus; }
 		// current mode of monitor subsystem (init, normal or failed)
-		in port monitor_mode : DataPort { in :>> type : Isolette_Data_Model::Monitor_Mode; }
+		in port monitor_mode : DataPort { in :>> type : Isolette_Data_Model::Data_Monitor_Mode; }
 		
 		// ==== OUTPUTS ====	(see Figure A.5)  
 		// validated ("valid" status confirmed & removed) alarm temperature range from operator interface
 		out port upper_alarm_temp : DataPort { out :>> type : Isolette_Data_Model::Temp; }
 		out port lower_alarm_temp : DataPort { out :>> type : Isolette_Data_Model::Temp; }
 		// overall status of monitor subsystem sent to operator interface
-	    out port monitor_status : DataPort { out :>> type : Isolette_Data_Model::Status; }
+	    out port monitor_status : DataPort { out :>> type : Isolette_Data_Model::Data_Status; }
 	    // flag indicating improper inputs; sent to determine overall subsystem mode 
 		out port interface_failure : DataPort { out :>> type : Isolette_Data_Model::Failure_Flag; }
 
@@ -115,7 +115,7 @@ package Monitor {
 
 			// specification helper function
 			functions
-				def timeout_condition_satisfied():Base_Types::Boolean := T;
+				def timeout_condition_satisfied():HAMR_Base_Types::Boolean := T;
 
 			integration
 			
@@ -223,14 +223,14 @@ package Monitor {
 		   
 		// ==== OUTPUTS ========		
 		// mode of regulator (Init, Normal, Failed)   
-		out port monitor_mode : DataPort { out :>> type : Isolette_Data_Model::Monitor_Mode; }
+		out port monitor_mode : DataPort { out :>> type : Isolette_Data_Model::Data_Monitor_Mode; }
 		
 		language "GUMBO" /*{
 			state
 				lastMonitorMode: Isolette_Data_Model::Monitor_Mode;
 				
 			functions
-				def timeout_condition_satisfied():Base_Types::Boolean := F;
+				def timeout_condition_satisfied():HAMR_Base_Types::Boolean := F;
 								
 			//  ======= I n i t i a l i z e    E n t r y    P o i n t    Behavior Constraints  ======
 			initialize
@@ -297,18 +297,18 @@ package Monitor {
 		in port lower_alarm_temp : DataPort { in :>> type : Isolette_Data_Model::Temp; }
 		in port upper_alarm_temp : DataPort { in :>> type : Isolette_Data_Model::Temp; }
 		// subsystem mode
-		in port monitor_mode : DataPort { in :>> type : Isolette_Data_Model::Monitor_Mode; }
+		in port monitor_mode : DataPort { in :>> type : Isolette_Data_Model::Data_Monitor_Mode; }
 		  
 		// ======== OUTPUTS =======
 		// command to turn alarm on/off (actuation command)  
-		out port alarm_control : DataPort { out :>> type : Isolette_Data_Model::On_Off; }
+		out port alarm_control : DataPort { out :>> type : Isolette_Data_Model::Data_On_Off; }
 
 		language "GUMBO" /*{
 			state
 				lastCmd: Isolette_Data_Model::On_Off;
 
 			functions
-				def timeout_condition_satisfied() : Base_Types::Boolean := T;
+				def timeout_condition_satisfied() : HAMR_Base_Types::Boolean := T;
 					
 			initialize
   

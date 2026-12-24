@@ -3,7 +3,7 @@
 package Isolette_Data_Model {
 	
 	private import AADL::*;
-	private import Base_Types::*;
+	private import HAMR_Base_Types::*;
 	private import ScalarValues::*;
 	
 	part def PhysicalTemp :> Data {
@@ -23,9 +23,10 @@ package Isolette_Data_Model {
 		enum Onn;
 		enum Off;
 	}
+	part def Data_On_Off :> AADL::Data { :> value : On_Off; }
 		
 	part def Failure_Flag :> Data {
-		part flag : Base_Types::Boolean;
+		part flag : HAMR_Base_Types::Boolean;
 	}
 	
 	enum def ValueStatus {
@@ -39,6 +40,7 @@ package Isolette_Data_Model {
 		enum On_Status;
 		enum Failed_Status;
 	}
+	part def Data_Status :> AADL::Data { :> value : Status; }
 	
 	// Regulator Mode
 	enum def Regulator_Mode {
@@ -46,6 +48,7 @@ package Isolette_Data_Model {
 		enum Normal_Regulator_Mode;
 		enum Failed_Regulator_Mode;
 	}
+	part def Data_Regulator_Mode :> AADL::Data { :> value : Regulator_Mode; }
 	
 	// Monitor Mode
 	enum def Monitor_Mode {
@@ -53,6 +56,7 @@ package Isolette_Data_Model {
 		enum Normal_Monitor_Mode;
 		enum Failed_Monitor_Mode;
 	}
+	part def Data_Monitor_Mode :> AADL::Data { :> value : Monitor_Mode; }
 	
 	//Table A-3 Thermostat Monitored Variables for Temperature  Sensor
 

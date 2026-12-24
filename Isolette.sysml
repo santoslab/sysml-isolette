@@ -139,12 +139,12 @@ package Isolette {
 
 		// ======== OUTPUTS =========
 		// send heat control command to heat source 
-		out port heat_control: DataPort  { out :>> type : Isolette_Data_Model::On_Off; }
+		out port heat_control: DataPort  { out :>> type : Isolette_Data_Model::Data_On_Off; }
 		// send information to operator interface
-		out port regulator_status : DataPort { out :>> type : Isolette_Data_Model::Status; }
-		out port monitor_status : DataPort { out :>> type : Isolette_Data_Model::Status; }
+		out port regulator_status : DataPort { out :>> type : Isolette_Data_Model::Data_Status; }
+		out port monitor_status : DataPort { out :>> type : Isolette_Data_Model::Data_Status; }
 		out port display_temperature : DataPort { out :>> type : Isolette_Data_Model::Temp; }
-		out port alarm_control : DataPort { out :>> type : Isolette_Data_Model::On_Off; }
+		out port alarm_control : DataPort { out :>> type : Isolette_Data_Model::Data_On_Off; }
 		
 		part regulate_temperature : Regulate::Regulate_Temperature;
 		part monitor_temperature : Monitor::Monitor_Temperature;
@@ -203,10 +203,10 @@ package Isolette {
 		out port operator_alarm : DataPort { out :>> type : Isolette_Environment::Interface_Interaction; }
 		// models (abstractly) the sensing of the physical air temperature
 		// ==== INPUTS from thermostat to operator interface 
-		in port regulator_status : DataPort { in :>> type : Isolette_Data_Model::Status; }
-		in port monitor_status : DataPort { in :>> type : Isolette_Data_Model::Status; }
+		in port regulator_status : DataPort { in :>> type : Isolette_Data_Model::Data_Status; }
+		in port monitor_status : DataPort { in :>> type : Isolette_Data_Model::Data_Status; }
 		in port display_temperature : DataPort { in :>> type : Isolette_Data_Model::Temp; }
-		in port alarm_control : DataPort { in :>> type : Isolette_Data_Model::On_Off; }
+		in port alarm_control : DataPort { in :>> type : Isolette_Data_Model::Data_On_Off; }
 
 		// ==== OUTPUTS from operator interface to thermostat 
 		out port lower_desired_tempWstatus : DataPort { out :>> type : Isolette_Data_Model::TempWstatus; }
@@ -238,10 +238,10 @@ package Isolette {
 	part def Operator_Interface_Process :> Process {
 		
 		// ==== INPUTS from thermostat to operator interface
-		in port regulator_status : DataPort { in :>> type : Isolette_Data_Model::Status; }
-		in port monitor_status : DataPort { in :>> type : Isolette_Data_Model::Status; }
+		in port regulator_status : DataPort { in :>> type : Isolette_Data_Model::Data_Status; }
+		in port monitor_status : DataPort { in :>> type : Isolette_Data_Model::Data_Status; }
 		in port display_temperature : DataPort { in :>> type : Isolette_Data_Model::Temp; }
-		in port alarm_control : DataPort { in :>> type : Isolette_Data_Model::On_Off; }
+		in port alarm_control : DataPort { in :>> type : Isolette_Data_Model::Data_On_Off; }
 
 		// ==== OUTPUTS from operator interface to thermostat 
 		out port lower_desired_tempWstatus : DataPort { out :>> type : Isolette_Data_Model::TempWstatus; }
@@ -275,10 +275,10 @@ package Isolette {
 		attribute :>> Period = 1000 [ms];
 		
 		// ==== INPUTS from thermostat to operator interface
-		in port regulator_status : DataPort { in :>> type : Isolette_Data_Model::Status; }
-		in port monitor_status : DataPort { in :>> type : Isolette_Data_Model::Status; }
+		in port regulator_status : DataPort { in :>> type : Isolette_Data_Model::Data_Status; }
+		in port monitor_status : DataPort { in :>> type : Isolette_Data_Model::Data_Status; }
 		in port display_temperature : DataPort { in :>> type : Isolette_Data_Model::Temp; }
-		in port alarm_control : DataPort { in :>> type : Isolette_Data_Model::On_Off; }
+		in port alarm_control : DataPort { in :>> type : Isolette_Data_Model::Data_On_Off; }
 
 		// ==== OUTPUTS from operator interface to thermostat 
 		out port lower_desired_tempWstatus : DataPort { out :>> type : Isolette_Data_Model::TempWstatus; }
